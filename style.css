@@ -1,0 +1,409 @@
+/* ============================================================
+   梅礦 PLUM ORE — style.css
+   配色：黑 / 白 / 灰 + 螢光綠（accent）
+   字體：Bodoni Moda（英文大標）、Noto Sans/Serif TC（中文）
+   ============================================================ */
+
+:root {
+  --black: #0a0a0a;
+  --white: #ffffff;
+  --gray: #9b9b9b;
+  --gray-dark: #6f6f6f;
+  --ink: #1a1410;        /* 大標的深褐黑 */
+  --green: #8fc23f;      /* 螢光綠 accent */
+  --green-deep: #5f9020;
+  --sidebar-w: 26%;      /* 桌機側邊欄寬度 */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; background: var(--white); }
+
+body {
+  font-family: "Noto Sans TC", system-ui, sans-serif;
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+	display: block;
+	max-width: 171%;
+	height: auto;
+}
+
+/* ---------- 區塊通用：左側欄 + 右內容 ---------- */
+.section {
+  display: flex;
+  align-items: stretch;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.sidebar {
+  flex: 0 0 var(--sidebar-w);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4rem 2.5rem;
+  gap: 3rem;
+}
+
+.content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.5rem;
+  padding: 4rem 3rem;
+}
+
+/* ---------- 品牌標識 ---------- */
+.brand { display: flex; flex-direction: column; align-items: flex-start; }
+
+.brand--boxed {
+  background: var(--white);
+  padding: 2.5rem 2rem 2rem;
+  align-items: center;
+  align-self: flex-start;
+}
+
+/* 品牌標誌圖（標誌 + 梅礦 + PLUM ORE） */
+.brand__logo {
+  width: 150px;
+  height: auto;
+  display: block;
+}
+.brand--boxed .brand__logo { width: 140px; }
+
+/* ---------- 標語 ---------- */
+.tagline {
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.9;
+  color: var(--ink);
+}
+.tagline--light { color: var(--white); }
+
+/* ============================================================
+   區塊 1 — HERO
+   ============================================================ */
+.section--hero { background: var(--white); }
+
+.sidebar--light { background: var(--white); }
+
+.hero {
+  flex: 1 1 auto;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background-image: url("images/hero-bg.png");
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.hero__title {
+  position: relative;
+  z-index: 2;
+  font-family: "Bodoni Moda", serif;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--ink);
+  text-align: center;
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+  font-size: clamp(4rem, 13vw, 13rem);
+  text-transform: uppercase;
+  mix-blend-mode: multiply;
+}
+.hero__title-line { display: block; }
+
+/* ============================================================
+   區塊 2 — 灰色概念區
+   ============================================================ */
+.section--gray { background: var(--gray); }
+.sidebar--on-gray { background: var(--gray); }
+
+.cards { display: flex; gap: 1.5rem; }
+
+.cards--three { flex-wrap: wrap; }
+
+.card {
+  background: var(--white);
+  color: var(--ink);
+  padding: 2.5rem 1.8rem;
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  line-height: 2;
+  display: flex;
+  align-items: center;
+  min-height: 18rem;
+}
+
+/* 向下箭頭提示 */
+.scroll-cue {
+  align-self: center;
+  color: var(--white);
+  display: inline-flex;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  opacity: 0.85;
+}
+.scroll-cue:hover { transform: translateY(6px); opacity: 1; }
+.scroll-cue--light { color: var(--white); }
+
+/* ============================================================
+   區塊 3 — 黑色理念 + 產品照
+   ============================================================ */
+.section--black { background: var(--black); }
+.sidebar--on-black { background: var(--black); }
+
+.cards--feature {
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+.cards--feature .card {
+  flex: 1 1 280px;
+  align-items: flex-start;
+}
+
+.feature-photo {
+  flex: 1.4 1 340px;
+  min-width: 0;
+}
+.feature-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ============================================================
+   區塊 4 — 產品系列（上白下黑分割側欄）
+   ============================================================ */
+.section--products { background: var(--white); }
+
+/* 側欄上白下黑的分割效果 */
+.sidebar--split {
+  background: linear-gradient(to bottom, var(--white) 62%, var(--black) 62%);
+}
+.sidebar--split .tagline { color: var(--white); }
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.product { display: flex; flex-direction: column; gap: 1.2rem; }
+
+.products__hint {
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--gray-dark);
+  margin-bottom: -0.8rem;
+}
+
+/* ---------- 翻轉卡片容器 ---------- */
+.flip {
+  perspective: 1200px;
+  cursor: pointer;
+  aspect-ratio: 3 / 4;
+  outline: none;
+}
+.flip:focus-visible { box-shadow: 0 0 0 3px var(--green); border-radius: 4px; }
+
+.flip__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s cubic-bezier(0.4, 0.1, 0.2, 1);
+  transform-style: preserve-3d;
+}
+/* hover（桌機）或 .is-flipped（點擊/鍵盤）皆可翻轉 */
+.flip:hover .flip__inner,
+.flip.is-flipped .flip__inner {
+  transform: rotateY(180deg);
+}
+
+.flip__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  border: 1px solid #e5e5e5;
+}
+
+/* ---------- 正面（金屬包裝） ---------- */
+.product__card {
+  position: relative;
+  background-image: url("images/chrome-texture.png");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+}
+.product__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.85;
+  mix-blend-mode: screen;
+}
+.product--pink   .product__card::before { background: radial-gradient(circle at 30% 25%, rgba(255,120,200,0.9), transparent 45%), radial-gradient(circle at 70% 80%, rgba(150,120,255,0.7), transparent 45%); }
+.product--green  .product__card::before { background: radial-gradient(circle at 70% 20%, rgba(150,220,60,0.9), transparent 45%), radial-gradient(circle at 25% 75%, rgba(120,160,255,0.6), transparent 45%); }
+.product--purple .product__card::before { background: radial-gradient(circle at 30% 70%, rgba(170,120,255,0.85), transparent 45%), radial-gradient(circle at 75% 25%, rgba(255,150,210,0.6), transparent 45%); }
+.product--blue   .product__card::before { background: radial-gradient(circle at 30% 25%, rgba(90,200,255,0.9), transparent 45%), radial-gradient(circle at 75% 78%, rgba(150,120,255,0.6), transparent 45%); }
+
+/* ---------- 背面（說明） ---------- */
+.flip__back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 1.8rem 1.4rem;
+  background-image: url("images/chrome-texture.png");
+  background-size: cover;
+  background-position: center;
+  color: var(--ink);
+}
+.flip__back::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.product--pink   .flip__back::before { background: rgba(238, 198, 218, 0.82); }
+.product--green  .flip__back::before { background: rgba(198, 226, 196, 0.82); }
+.product--purple .flip__back::before { background: rgba(214, 200, 232, 0.82); }
+.product--blue   .flip__back::before { background: rgba(192, 220, 220, 0.82); }
+
+.flip__zh {
+  position: relative;
+  z-index: 1;
+  font-family: "Noto Serif TC", serif;
+  font-weight: 900;
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  letter-spacing: 0.12em;
+  line-height: 1;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+.flip__section { position: relative; z-index: 1; }
+.flip__heading {
+  font-family: "Noto Serif TC", serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.16em;
+  margin-bottom: 0.4rem;
+}
+.flip__text {
+  font-size: 0.8rem;
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+  font-weight: 500;
+}
+
+.product__zh {
+  position: relative;
+  z-index: 2;
+  font-family: "Noto Serif TC", serif;
+  font-weight: 900;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  letter-spacing: 0.1em;
+  line-height: 1;
+  color: var(--ink);
+  writing-mode: vertical-rl;
+  text-shadow: 0 1px 2px rgba(255,255,255,0.5);
+}
+.product__en {
+  position: relative;
+  z-index: 2;
+  font-family: "Bodoni Moda", serif;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+
+.product__label {
+  font-family: "Noto Serif TC", serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 0.2em;
+  text-align: center;
+  color: var(--ink);
+}
+
+/* ============================================================
+   響應式 — 平板
+   ============================================================ */
+@media (max-width: 1024px) {
+  :root { --sidebar-w: 32%; }
+
+  .section { min-height: auto; }
+
+  .sidebar { padding: 3rem 2rem; gap: 2rem; }
+  .content { padding: 3rem 2rem; }
+
+  .cards--three { flex-direction: column; }
+  .card { min-height: auto; }
+
+  .products { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+
+  .brand__name { font-size: 2.2rem; }
+}
+
+/* ============================================================
+   響應式 — 手機（側欄堆疊到上方）
+   ============================================================ */
+@media (max-width: 680px) {
+  .section { flex-direction: column; }
+
+  .sidebar {
+    flex-basis: auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: 2rem 1.5rem;
+  }
+
+  .brand--boxed { padding: 1.5rem 1.2rem 1.2rem; }
+
+  .brand__logo { width: 110px; }
+  .brand--boxed .brand__logo { width: 100px; }
+
+  .tagline { font-size: 0.95rem; line-height: 1.8; }
+
+  /* 分割側欄在手機改為純黑底，標誌加白底框以維持可見 */
+  .sidebar--split { background: var(--black); }
+  .sidebar--split .brand {
+    background: var(--white);
+    padding: 1rem 1.2rem;
+    border-radius: 4px;
+  }
+
+  .hero { min-height: 60vh; }
+
+  .content { padding: 2rem 1.5rem; gap: 2rem; }
+
+  .card { padding: 2rem 1.5rem; font-size: 0.92rem; }
+
+  .cards--feature { flex-direction: column; }
+  .feature-photo { flex-basis: auto; }
+
+  .products { grid-template-columns: 1fr; gap: 2.5rem; }
+  .flip { aspect-ratio: 3 / 4; max-width: 22rem; width: 100%; margin: 0 auto; }
+  .product__zh { font-size: 3rem; }
+  .flip__text { font-size: 0.9rem; }
+}
